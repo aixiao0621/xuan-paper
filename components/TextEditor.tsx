@@ -217,6 +217,31 @@ function TextEditor({ text, onUpdate, expandedSections, onToggleSection }: TextE
           max={180}
           unit="°"
         />
+        <div className="flex items-center justify-between mb-3">
+          <label className="text-xs text-stone-600">文字方向</label>
+          <div className="flex gap-2">
+            <button
+              onClick={() => onUpdate({ vertical: false })}
+              className={`px-3 py-1.5 text-xs rounded-lg border-2 transition-all ${
+                !text.vertical
+                  ? 'border-stone-800 bg-stone-100 text-stone-800'
+                  : 'border-stone-200 text-stone-500 hover:border-stone-300'
+              }`}
+            >
+              横排
+            </button>
+            <button
+              onClick={() => onUpdate({ vertical: true })}
+              className={`px-3 py-1.5 text-xs rounded-lg border-2 transition-all ${
+                text.vertical
+                  ? 'border-stone-800 bg-stone-100 text-stone-800'
+                  : 'border-stone-200 text-stone-500 hover:border-stone-300'
+              }`}
+            >
+              竖排
+            </button>
+          </div>
+        </div>
       </Section>
 
       <Section

@@ -18,6 +18,7 @@ import {
 import { TextElement, BackgroundConfig, CanvasConfig } from '@/lib/types';
 import TextEditor from '@/components/TextEditor';
 import BackgroundColorPicker from '@/components/BackgroundColorPicker';
+import FontUploader from '@/components/FontUploader';
 
 // Section 组件 - 移到外部避免重新创建
 const Section = memo(({ title, icon: Icon, sectionKey, isExpanded, onToggle, children }: {
@@ -121,6 +122,8 @@ interface ControlPanelProps {
   onCanvasChange: (canvas: CanvasConfig) => void;
   onDownload: () => void;
   onReset: () => void;
+  onFontLoad: (fontName: string) => void;
+  currentFontName?: string;
 }
 
 export default function ControlPanel({
@@ -133,6 +136,8 @@ export default function ControlPanel({
   onCanvasChange,
   onDownload,
   onReset,
+  onFontLoad,
+  currentFontName = 'CustomFont',
 }: ControlPanelProps) {
   const [activeTab, setActiveTab] = useState<'text' | 'background' | 'canvas'>('text');
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({
@@ -145,6 +150,7 @@ export default function ControlPanel({
     presets: true,
     canvas: true,
     actions: true,
+    font: true,
   });
 
   const selectedText = texts.find((t) => t.id === selectedTextId);
@@ -466,6 +472,16 @@ export default function ControlPanel({
                 <RefreshCw size={16} />
                 重置设计
               </button>
+            </Section>
+
+            <Section
+              title="字体"
+              icon={Type}
+              sectionKey="font"
+              isExpanded={expandedSections.font}
+              onToggle={toggleSection}
+            >
+              <FontUploader onFontLoad={onFontLoad} currentFontName={currentFontName} />
             </Section>
           </div>
         )}

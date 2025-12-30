@@ -7,6 +7,7 @@ export interface TextElement {
   color: string;
   opacity: number;
   rotation: number;
+  vertical?: boolean; // 是否竖排文字
 }
 
 export interface BackgroundConfig {
@@ -40,6 +41,7 @@ export const DEFAULT_CONFIG: DesignState = {
       color: '#231E1E',
       opacity: 1,
       rotation: 0,
+      vertical: false,
     },
     {
       id: '2',
@@ -50,6 +52,7 @@ export const DEFAULT_CONFIG: DesignState = {
       color: '#231E1E',
       opacity: 1,
       rotation: 0,
+      vertical: false,
     },
   ],
   background: {
