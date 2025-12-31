@@ -122,7 +122,7 @@ interface ControlPanelProps {
   onCanvasChange: (canvas: CanvasConfig) => void;
   onDownload: () => void;
   onReset: () => void;
-  onFontLoad: (fontName: string) => void;
+  onFontLoad: (fontName: string, displayName?: string) => void;
   currentFontName?: string;
 }
 

@@ -1,13 +1,12 @@
 'use client';
 
 import { useState, useCallback, useEffect, useRef, memo } from 'react';
-import { createPortal } from 'react';
 
 interface BackgroundColorPickerProps {
   label: string;
   value: string;
   onChange: (v: string) => void;
-}
+} 
 
 // 颜色输入组件 - 使用 Portal 渲染避免父组件重新渲染影响
 const ColorInputWrapper = memo(({ value, onChange }: { value: string; onChange: (v: string) => void }) => {
