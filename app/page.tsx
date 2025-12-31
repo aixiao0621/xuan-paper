@@ -214,7 +214,7 @@ export default function Home() {
               onCanvasChange={handleCanvasChange}
               onDownload={handleDownload}
               onReset={handleReset}
-              onFontLoad={handleFontLoad}
+              onFontLoad={(fontName) => handleFontLoad(fontName, fontDisplayName)}
               currentFontName={currentFontName}
             />
           </div>
